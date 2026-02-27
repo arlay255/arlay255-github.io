@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Donación Retribuida | LoboBuap</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bio-green: #10b981;
+            --bio-red: #ef4444;
+            --bg-dark: #0f172a;
+            --glass-panel: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(239, 68, 68, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 25%);
+        }
+
+        /* Hero Section estilo "Mercado de Carne" pero elegante */
+        .market-hero {
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .market-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #f87171, #fca5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Grid de Órganos */
+        .organs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .organ-card {
+            background: var(--glass-panel);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .organ-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(239, 68, 68, 0.2);
+            border-color: var(--bio-red);
+        }
+
+        .organ-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--bio-red);
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+        }
+
+        .organ-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 5px; }
+        
+        .market-price {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--bio-green);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .recipient-badge {
+            display: block;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .btn-sell {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #b91c1c, #ef4444);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-sell:hover { transform: scale(1.02); filter: brightness(1.1); }
+
+        /* Órgano de Broma - Estilo Especial */
+        .joke-card { border-color: #f59e0b; }
+        .joke-card .organ-icon { color: #f59e0b; text-shadow: 0 0 20px rgba(245, 158, 11, 0.5); }
+        .joke-card .btn-sell { background: linear-gradient(45deg, #d97706, #f59e0b); }
+
+        /* Modal de Extracción */
+        .extraction-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+        }
+        
+        .drone-animation {
+            font-size: 5rem;
+            color: var(--bio-red);
+            animation: fly 1s infinite alternate;
+        }
+        
+        @keyframes fly { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">LoboBuap <span>| Bio-Market</span></div>
+        <a href="dashboard.html" class="btn-back"><i class="fas fa-arrow-left"></i> Volver (Completo)</a>
+    </header>
+
+    <div class="market-hero">
+        <h1>"Tu cuerpo es tu capital"</h1>
+        <p style="color: #94a3b8; max-width: 600px; margin: 10px auto;">
+            Convierte esos órganos que te sobran en liquidez inmediata. 
+            Precios actualizados del Mercado Negro Global 2026.
+        </p>
+    </div>
+
+    <div class="organs-grid">
+
+        <div class="organ-card">
+            <div class="organ-icon"><i class="fas fa-kidneys"></i></div> <div class="organ-name">Riñón Derecho (Seminuevo)</div>
+            <div class="market-price">Cotización: $262,000 USD</div>
+            <div class="recipient-badge">
+                <i class="fas fa-hand-holding-heart"></i> Destino: Clon de Elon Musk
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                El clásico universitario. Filtra cerveza barata y paga la colegiatura. 
+                <br><strong>Tu ganancia real:</strong> $500 MXN + Un cupón de UberEats.
+            </p>
+            <button class="btn-sell" onclick="iniciarExtraccion('Riñón')">
+                <i class="fas fa-scalpel"></i> Vender Ahora
+            </button>
+        </div>
+
+        <div class="organ-card">
+            <div class="organ-icon"><i class="fas fa-heartbeat"></i></div>
+            <div class="organ-name">Corazón Humano</div>
+            <div class="market-price">Cotización: $1,000,000 USD</div>
+            <div class="recipient-badge">
+                <i class="fas fa-child"></i> Destino: Niños de África (Fundación Ficticia)
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                Ligeramente roto por tu ex, pero funcional. Vida útil restante: 40 años (si dejas el RedBull).
+                <br><strong>Nota:</strong> Solo se puede vender una vez.
+            </p>
+            <button class="btn-sell" onclick="iniciarExtraccion('Corazón')">
+                <i class="fas fa-scalpel"></i> Vender (Oferta Única)
+            </button>
+        </div>
+
+        <div class="organ-card">
+            <div class="organ-icon"><i class="fas fa-eye"></i></div>
+            <div class="organ-name">Par de Córneas</div>
+            <div class="market-price">Cotización: $24,000 USD</div>
+            <div class="recipient-badge">
+                <i class="fas fa-vr-cardboard"></i> Destino: Desarrolladores de Apple Vision Pro
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                ¿Para qué ver el mundo real si está horrible? Véndelas y compra un perro lazarillo robot.
+            </p>
+            <button class="btn-sell" onclick="iniciarExtraccion('Ojos')">
+                <i class="fas fa-scalpel"></i> Vender Vista
+            </button>
+        </div>
+
+        <div class="organ-card">
+            <div class="organ-icon"><i class="fas fa-hand-paper"></i></div>
+            <div class="organ-name">Piel (Por pulgada cuadrada)</div>
+            <div class="market-price">Cotización: $10 USD / in²</div>
+            <div class="recipient-badge">
+                <i class="fas fa-tshirt"></i> Destino: Abrigo de Cruella de Vil
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                Ideal si tienes tatuajes de los que te arrepientes. Te quitamos el nombre de tu ex y te pagamos por ello.
+            </p>
+            <button class="btn-sell" onclick="iniciarExtraccion('Piel')">
+                <i class="fas fa-ruler-combined"></i> Calcular Área
+            </button>
+        </div>
+
+        <div class="organ-card">
+            <div class="organ-icon"><i class="fas fa-flask"></i></div>
+            <div class="organ-name">Hígado (Resistente)</div>
+            <div class="market-price">Cotización: $557,000 USD</div>
+            <div class="recipient-badge">
+                <i class="fas fa-glass-cheers"></i> Destino: Dueño de Bacardí
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                Capacidad regenerativa comprobada tras 4 años de universidad. 
+                <small>*Se descuenta valor por cirrosis incipiente.*</small>
+            </p>
+            <button class="btn-sell" onclick="iniciarExtraccion('Hígado')">
+                <i class="fas fa-scalpel"></i> Vender Lóbulo
+            </button>
+        </div>
+
+        <div class="organ-card joke-card">
+            <div class="organ-icon"><i class="fas fa-brain"></i></div>
+            <div class="organ-name">Sentido Común</div>
+            <div class="market-price">Valor: Incalculable (Escaso)</div>
+            <div class="recipient-badge">
+                <i class="fas fa-users"></i> Destino: Políticos Locales
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                Producto agotado. Al parecer, el usuario lo perdió al inscribirse a 8 materias a las 7 AM.
+            </p>
+            <button class="btn-sell" disabled style="background: gray; cursor: not-allowed;">
+                <i class="fas fa-ban"></i> Stock Agotado
+            </button>
+        </div>
+
+        <div class="organ-card joke-card">
+            <div class="organ-icon"><i class="fas fa-worm"></i></div>
+            <div class="organ-name">Apéndice Inútil</div>
+            <div class="market-price">Valor: -$500 USD (Tú pagas)</div>
+            <div class="recipient-badge">
+                <i class="fas fa-trash-alt"></i> Destino: La basura
+            </div>
+            <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 20px;">
+                No sirve para nada, puede explotar en cualquier momento. Véndelo antes de que te mate.
+                <br><strong>Oferta:</strong> Te cobramos solo la mitad por sacarlo.
+            </p>
+            <button class="btn-sell" onclick="iniciarExtraccion('Apéndice')">
+                <i class="fas fa-dumpster"></i> Deshacerse
+            </button>
+        </div>
+
+    </div>
+
+    <div id="modalExtraction" class="extraction-modal">
+        <i class="fas fa-robot drone-animation"></i>
+        <h2 style="color: #00eaff; margin-top: 20px;">Enviando Dron Quirúrgico...</h2>
+        <p style="color: white; max-width: 400px; text-align: center; margin-top: 10px;">
+            Por favor, permanezca inmóvil. El dron "Lobo-Cutter 3000" llegará a su ubicación (GPS) en 2 minutos para recolectar su <span id="organNameTarget" style="color: var(--bio-red); font-weight: bold;"></span>.
+        </p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 20px;">*No incluye anestesia.</p>
+        <button onclick="cerrarModal()" style="margin-top: 30px; padding: 10px 20px; background: transparent; border: 1px solid white; color: white; border-radius: 5px; cursor: pointer;">Cancelar (Cobro por cancelación: $5,000)</button>
+    </div>
+
+    <script>
+        function iniciarExtraccion(organo) {
+            document.getElementById('organNameTarget').innerText = organo;
+            document.getElementById('modalExtraction').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalExtraction').style.display = 'none';
+            alert("Cancelación fallida. El dron ya está en camino. Corra.");
+        }
+    </script>
+
+</body>
+</html>

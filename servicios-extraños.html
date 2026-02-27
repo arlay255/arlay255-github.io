@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lobo-Rent | Alquila un Estudiante</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-purple: #d946ef;
+            --neon-yellow: #facc15;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.8);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+            background-image: linear-gradient(0deg, #0f172a 0%, #1e1b4b 100%);
+        }
+
+        /* Hero Section */
+        .rent-hero {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .rent-hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, var(--neon-purple), #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .tag-dignity {
+            background: rgba(217, 70, 239, 0.1);
+            color: var(--neon-purple);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid var(--neon-purple);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* Grid de Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.2);
+            border-color: var(--neon-purple);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--neon-yellow);
+        }
+
+        .price-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-weight: bold;
+            color: #fff;
+            background: var(--neon-purple);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Sección de Clientes y Zonas (Estilo Tabla Hackeada) */
+        .data-section {
+            background: #000;
+            border-top: 2px solid var(--neon-purple);
+            padding: 50px 20px;
+            font-family: monospace;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .data-list h3 { color: var(--neon-yellow); margin-bottom: 20px; text-transform: uppercase; border-bottom: 1px dashed #555; padding-bottom: 10px; }
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            color: #ccc;
+        }
+        
+        .data-row:hover { color: #fff; background: rgba(255,255,255,0.05); }
+
+        .btn-rent {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid var(--neon-purple);
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-rent:hover { background: var(--neon-purple); }
+
+        @media (max-width: 768px) {
+            .data-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">LoboBuap <span>| Rent</span></div>
+        <a href="dashboard.html" class="btn-back"><i class="fas fa-arrow-left"></i> Volver</a>
+    </header>
+
+    <div class="rent-hero">
+        <span class="tag-dignity">Tu Dignidad tiene Precio</span>
+        <h1>Alquila un Universitario</h1>
+        <p style="color: #94a3b8; max-width: 700px; margin: 0 auto;">
+            ¿Necesitas a alguien para sufrir por ti? Nuestros estudiantes están tan endeudados que harán (casi) cualquier cosa por una torta y un refresco.
+        </p>
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="price-tag">$200 MXN / hr</div>
+            <div class="service-icon"><i class="fas fa-heart-broken"></i></div>
+            <h3>Falso Novio/a para Cenas</h3>
+            <p style="color: #cbd5e1; font-size: 0.9rem;">
+                ¿Tu tía sigue preguntando "¿y la novia mijo?"? Alquila a un estudiante de Teatro. 
+                Incluye: Tomarse de la mano, reírse de los chistes de tu papá y fingir estabilidad emocional.
+            </p>
+            <button class="btn-rent" onclick="alert('Catálogo de estudiantes desesperados enviado a tu correo.')">Ver Catálogo</button>
+        </div>
+
+        <div class="service-card">
+            <div class="price-tag">$1500 MXN / hr</div>
+            <div class="service-icon"><i class="fas fa-heart-broken"></i></div>
+            <h3>prostitucion</h3>
+            <p style="color: #cbd5e1; font-size: 0.9rem;">
+                ocupas dinero y no sabes como ponte en las esquina de la 5 de mayo y poco a poco llegaran los clientes.
+            </p>
+            <button class="btn-rent" onclick="alert('Catálogo de estudiantes desesperados enviado a tu correo.')">Ver Catálogo</button>
+        </div>
+
+        <div class="service-card">
+            <div class="price-tag">$50 MXN / trámite</div>
+            <div class="service-icon"><i class="fas fa-sun"></i></div>
+            <h3>Hacedor de Filas Pro</h3>
+            <p style="color: #cbd5e1; font-size: 0.9rem;">
+                No pierdas tiempo en Servicios Escolares o el banco. Un estudiante de primer semestre se parará bajo el sol por ti durante 4 horas.
+                <br><small>*No incluye bloqueador solar.*</small>
+            </p>
+            <button class="btn-rent" onclick="alert('Estudiante enviado a la fila.')">Contratar Fila</button>
+        </div>
+
+        <div class="service-card">
+            <div class="price-tag">Una Maruchan</div>
+            <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Escudo Humano STU</h3>
+            <p style="color: #cbd5e1; font-size: 0.9rem;">
+                ¿Tienes miedo de caminar solo por la parada del Lobobus de noche? Alquila a un compañero de Ingeniería Civil para que camine contigo. Si hay asalto, él entrega su celular (Nokia) primero.
+            </p>
+            <button class="btn-rent" onclick="alert('Escudo humano activado.')">Solicitar Protección</button>
+        </div>
+
+        <div class="service-card">
+            <div class="price-tag">$150 MXN</div>
+            <div class="service-icon"><i class="fas fa-user-secret"></i></div>
+            <h3>Espantaviejas 3000</h3>
+            <p style="color: #cbd5e1; font-size: 0.9rem;">
+                ¿Alguien te está coqueteando y no te gusta? Enviamos a un estudiante de informática a hablarle sobre Linux, Criptomonedas y League of Legends hasta que la persona huya.
+            </p>
+            <button class="btn-rent" onclick="alert('Agente friki en camino.')">Desplegar Agente</button>
+        </div>
+
+    </div>
+
+    <div class="data-section">
+        <h2 style="text-align: center; color: white; margin-bottom: 40px; font-family: 'Courier New', monospace;">
+            <i class="fas fa-database"></i> BASE DE DATOS DE OPERACIONES
+        </h2>
+
+        <div class="data-grid">
+            
+            <div class="data-list">
+                <h3><i class="fas fa-map-marker-alt"></i> Puntos de Encuentro</h3>
+                <div class="data-row">
+                    <span>Pasillo de la Muerte (Ingeniería)</span>
+                    <span style="color: var(--neon-yellow);">Alta Demanda</span>
+                </div>
+                <div class="data-row">
+                    <span>Jardín de las Ardillas</span>
+                    <span style="color: #10b981;">Discreto</span>
+                </div>
+                <div class="data-row">
+                    <span>Parada del Lobobus (San Claudio)</span>
+                    <span style="color: var(--neon-purple);">Peligroso</span>
+                </div>
+                <div class="data-row">
+                    <span>Arena BUAP (Detrás de las gradas)</span>
+                    <span style="color: var(--neon-yellow);">Popular</span>
+                </div>
+                <div class="data-row">
+                    <span>Biblioteca Central (Piso 3)</span>
+                    <span style="color: #10b981;">Silencioso</span>
+                </div>
+            </div>
+
+            <div class="data-list">
+                <h3><i class="fas fa-users"></i> Top Clientes VIP</h3>
+                <div class="data-row">
+                    <span>La Tífani</span>
+                    <span>Renta "Novios"</span>
+                </div>
+                <div class="data-row">
+                    <span>El Profe Barco</span>
+                    <span>Pide Tareas</span>
+                </div>
+                <div class="data-row">
+                    <span>Señora de las Copias</span>
+                    <span>Pide Cambio</span>
+                </div>
+                <div class="data-row">
+                    <span>El Coordinador</span>
+                    <span>Pide Almas</span>
+                </div>
+                <div class="data-row">
+                    <span>Alumno Foráneo</span>
+                    <span>Pide Comida</span>
+                </div>
+            </div>
+
+        </div>
+        
+        <p style="text-align: center; color: #666; margin-top: 30px; font-size: 0.8rem;">
+            *LoboBuap no se hace responsable si el estudiante alquilado llora por estrés durante el servicio.
+        </p>
+    </div>
+
+</body>
+</html>

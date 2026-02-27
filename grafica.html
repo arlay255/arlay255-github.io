@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis Financiero | LoboBuap</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> <style>
+        /* Estilos específicos para la gráfica dramática */
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            overflow-x: hidden; /* Para efectos de desborde */
+        }
+
+        .chart-container {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            margin-top: 50px;
+            /* Aquí hacemos que la gráfica "sobresalga" visualmente con un brillo rojo inferior */
+            box-shadow: 0 50px 100px -20px rgba(239, 68, 68, 0.3);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stat-badge {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            animation: pulse-red 2s infinite;
+        }
+
+        /* Botón de pánico */
+        .panic-btn {
+            display: block;
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: linear-gradient(90deg, #ef4444, #b91c1c);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);
+        }
+
+        .panic-btn:hover { transform: scale(1.02); }
+        .panic-btn:active { transform: scale(0.98); }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* Efecto de "Rotura" */
+        .cracked-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background: url('https://pngimg.com/uploads/broken_glass/broken_glass_PNG27.png') no-repeat center center/cover;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cracked-screen" id="crack-effect"></div>
+
+    <header class="main-header">
+        <div class="logo">LoboBuap <span>| Analytics</span></div>
+        <a href="dashboard.html" class="btn-back" style="color: #fff; text-decoration: none;">
+            <i class="fas fa-arrow-left"></i> Volver (Si te atreves)
+        </a>
+    </header>
+
+    <div class="container" style="max-width: 900px;">
+        
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Proyección Financiera 2026</h1>
+            <p style="color: #94a3b8;">Análisis predictivo basado en tus malas decisiones.</p>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3 style="color: white;">Tendencia de Capital</h3>
+                <div class="stat-badge"><i class="fas fa-arrow-down"></i> Caída Libre</div>
+            </div>
+            
+            <div style="position: relative; height: 400px; width: 100%;">
+                <canvas id="debtChart"></canvas>
+            </div>
+
+            <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
+                    <small style="color: #94a3b8;">Máximo Histórico</small>
+                    <div style="color: #10b981; font-weight: bold;">$500.00</div>
+                    <small style="font-size: 0.7rem;">(Domingo de la abuela)</small>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
+                    <small style="color: #94a3b8;">Actual</small>
+                    <div style="color: #ef4444; font-weight: bold;">-$420.69</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px;">
+                    <small style="color: #94a3b8;">Proyección Fin de Mes</small>
+                    <div style="color: #ef4444; font-weight: bold; font-size: 1.2rem;">💀</div>
+                </div>
+            </div>
+
+            <button class="panic-btn" onclick="romperPantalla()">
+                <i class="fas fa-chart-line"></i> Intentar "Invertir" Gráfica
+            </button>
+            <p style="text-align: center; margin-top: 10px; color: #666; font-size: 0.8rem;">*Presionar este botón podría empeorar la situación.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Configuración de la Gráfica
+        const ctx = document.getElementById('debtChart').getContext('2d');
+        
+        // Gradiente rojo para el desastre
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(239, 68, 68, 0.5)'); // Rojo arriba
+        gradient.addColorStop(1, 'rgba(239, 68, 68, 0)');   // Transparente abajo
+
+        const debtChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Enero (Rico)', 'Feb (Ok)', 'Marzo (Crisis)', 'Abril (Deudas)', 'Mayo (Pánico)', 'Junio (Subsuelo)', 'Futuro'],
+                datasets: [{
+                    label: 'Dignidad Financiera',
+                    data: [500, 200, 0, -500, -2000, -8000, -25000], // Datos en picada
+                    borderColor: '#ef4444', // Línea roja
+                    backgroundColor: gradient,
+                    borderWidth: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#ef4444',
+                    pointRadius: 6,
+                    pointHoverRadius: 10,
+                    fill: true,
+                    tension: 0.4 // Hace la línea curva y suave
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#fff' }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        ticks: { color: '#94a3b8' },
+                        suggestedMin: -10000 // Forzamos que se vea el fondo
+                    },
+                    x: {
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        ticks: { color: '#94a3b8' }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutBounce' // Rebota al caer para efecto cómico
+                }
+            }
+        });
+
+        // Función de broma
+        function romperPantalla() {
+            // Muestra el efecto de cristal roto
+            document.getElementById('crack-effect').style.opacity = '0.8';
+            
+            // Cambia el texto del botón
+            const btn = document.querySelector('.panic-btn');
+            btn.innerHTML = "¡TE DIJE QUE NO LO HICIERAS!";
+            btn.style.background = "#000";
+            
+            // Hace temblar la gráfica
+            document.querySelector('.chart-container').style.transform = "rotate(2deg)";
+            
+            setTimeout(() => {
+                alert("ERROR CRÍTICO: Tus finanzas son tan malas que rompieron el código HTML.");
+            }, 500);
+        }
+    </script>
+</body>
+</html>

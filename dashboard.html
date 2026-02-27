@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bóveda Segura | LoboBuap</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --danger-red: #ef4444;
+            --success-green: #10b981;
+            --text-light: #f1f5f9;
+            --text-dim: #94a3b8;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+        }
+
+        /* --- HEADER FUTURISTA --- */
+        .main-header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: var(--glass-border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-pill {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.05);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: var(--glass-border);
+        }
+
+        /* --- LAYOUT GRID --- */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            background: var(--card-dark);
+            border-radius: 20px;
+            padding: 20px;
+            height: fit-content;
+            border: var(--glass-border);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            color: var(--text-dim);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+            margin-bottom: 5px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+            color: var(--accent-blue);
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        /* --- ALERTA JUDICIAL (Diseño Serio) --- */
+        .alert-banner {
+            grid-column: 1 / -1;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger-red);
+            border-left: 5px solid var(--danger-red);
+            color: #fca5a5;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* --- TARJETA DE CARTÓN (Presentación Premium) --- */
+        .card-showcase {
+            background: linear-gradient(145deg, #252b3b, #1e2532);
+            padding: 30px;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            border: var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        /* Efecto de luz de fondo */
+        .card-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            transform: rotate(30deg);
+        }
+
+        .cardboard-visual {
+            background: url('tarjeta-nivel1.png') center/cover no-repeat;
+            height: 220px;
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.5s;
+        }
+
+        .cardboard-visual:hover {
+            transform: scale(1.02) rotateX(2deg);
+        }
+
+        .balance-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-top: 20px;
+        }
+
+        .negative-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--danger-red);
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+        }
+
+        /* --- LISTA DE TRANSACCIONES --- */
+        .transactions-panel {
+            background: var(--card-dark);
+            border-radius: 24px;
+            padding: 25px;
+            border: var(--glass-border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .tx-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background 0.2s;
+        }
+
+        .tx-item:hover {
+            background: rgba(255,255,255,0.02);
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 10px;
+        }
+
+        .tx-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+
+        .tx-info h4 { color: var(--text-light); font-weight: 600; font-size: 0.95rem; }
+        .tx-info p { color: var(--text-dim); font-size: 0.8rem; }
+        
+        .badge-security {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-green);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; } /* Ocultar menú en móvil para simplificar */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo"><i class="fas fa-shield-alt"></i> LoboBuap <span style="font-weight:300">| banca</span></div>
+        
+        <div class="user-pill">
+            <div style="text-align: right;">
+                <span style="display:block; font-size:0.75rem; color:var(--text-dim); letter-spacing: 1px;">ID: 20205567</span>
+                <span style="font-size:0.85rem; font-weight:600; color:white;">Alumno "Hambriento"</span>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=L+B&background=3b82f6&color=fff" style="width:35px; border-radius:50%; border:2px solid var(--accent-blue);">
+            <a href="index.html" style="color:var(--danger-red); margin-left:10px;"><i class="fas fa-power-off"></i></a>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="alert-banner">
+            <div style="background: rgba(239,68,68,0.2); padding: 10px; border-radius: 50%;">
+                <i class="fas fa-siren-on fa-2x" style="color: var(--danger-red);"></i>
+            </div>
+            <div>
+                <strong style="text-transform: uppercase; letter-spacing: 1px;">⚠️ Alerta de Seguridad Nacional: Búsqueda Activa</strong>
+                <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 5px;">
+                    El <strong>Departamento de Cobranza Coercitiva</strong> ha emitido una orden de rastreo. Se recomienda no salir de su domicilio ni contestar llamadas de "Número Desconocido".
+                </p>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <p style="color: var(--text-dim); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px;">Menú de Crisis</p>
+            
+            <a href="#" class="nav-item active">
+                <i class="fas fa-wallet"></i> Resumen de Pobreza
+            </a>
+            <a href="grafica.html" class="nav-item">
+                <i class="fas fa-chart-line"></i> Gráfica de Deudas
+            </a>
+            <a href="venta-organos.html" class="nav-item">
+                <i class="fas fa-hand-holding-medical"></i> Venta de Órganos
+            </a>
+            <a href="servicios-extraños.html" class="nav-item" style="color: var(--danger-red);">
+                <i class="fas fa-phone-slash"></i> vender cuerpo (prostitucion)
+            </a>
+            
+            <div style="margin-top: 30px; padding: 15px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                <i class="fas fa-lock" style="color: var(--accent-blue); margin-bottom: 10px;"></i>
+                <h5 style="color: white; margin-bottom: 5px;">Protección Anti-Therian</h5>
+                <p style="font-size: 0.75rem; color: var(--text-dim);">Activada. Estás a salvo de los furros.</p>
+            </div>
+        </aside>
+
+        <main>
+            <div class="card-showcase">
+                <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+                    <div class="badge-security">
+                        <i class="fas fa-shield-check"></i> Encriptación Nivel Dios
+                    </div>
+                    <i class="fas fa-signal" style="color: var(--text-dim);"></i>
+                </div>
+
+                <div class="cardboard-visual">
+                    <div style="position: absolute; bottom: 20px; left: 20px; color: #3e2723; text-shadow: 0 1px 0 rgba(255,255,255,0.4);">
+                        <p style="font-family: monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 2px;">0000 0000 0000 RIP</p>
+                        <p style="font-size: 0.7rem; font-weight: bold; text-transform: uppercase;">Vence: Ayer</p>
+                    </div>
+                </div>
+
+                <div class="balance-display">
+                    <div>
+                        <p style="color: var(--text-dim); font-size: 0.9rem;">Saldo Total (Embargable)</p>
+                        <div class="negative-amount">-$ 2999.69 <span style="font-size: 1rem; color: var(--text-dim);">MXN</span></div>
+                    </div>
+                    <button style="background: var(--accent-blue); color: white; border: none; padding: 12px 25px; border-radius: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);">
+                        <i class="fas fa-plus"></i> Mendigar
+                    </button>
+                </div>
+            </div>
+
+            <div class="transactions-panel">
+                <div class="section-header">
+                    <h3 style="color: white;">Historial de Malas Decisiones</h3>
+                    <i class="fas fa-filter" style="color: var(--text-dim); cursor: pointer;"></i>
+                </div>
+
+                <div class="tx-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="tx-icon" style="background: rgba(234, 179, 8, 0.1); color: #eab308;">
+                            <i class="fas fa-beer"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>OXXO - Kit de Olvido</h4>
+                            <p>2 Tonayans + Squirt de 600ml</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--text-light); font-weight: 600;">-$85.00</span>
+                        <p style="font-size: 0.75rem; color: var(--danger-red);">Crítico</p>
+                    </div>
+                </div>
+                <div class="tx-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="tx-icon" style="background: rgba(234, 179, 8, 0.1); color: #eab308;">
+                            <i class="fas fa-beer"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>OXXO - Kit </h4>
+                            <p>caja de condones + lubricante</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--text-light); font-weight: 600;">-$160.00</span>
+                        <p style="font-size: 0.75rem; color: var(--danger-red);">Crítico</p>
+                    </div>
+                </div>
+
+                <div class="tx-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="tx-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-red);">
+                            <i class="fas fa-heart-broken"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>OnlyFans (Suscripción)</h4>
+                            <p>Cargo recurrente "La Toxica"</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--text-light); font-weight: 600;">-$200.00</span>
+                        <p style="font-size: 0.75rem; color: var(--text-dim);">Ayer</p>
+                    </div>
+                </div>
+                <div class="tx-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="tx-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger-red);">
+                            <i class="fas fa-heart-broken"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>lobo motel</h4>
+                            <p>"2 horas"</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--text-light); font-weight: 600;">-$600.00</span>
+                        <p style="font-size: 0.75rem; color: var(--text-dim);">Ayer</p>
+                    </div>
+                </div>
+
+                <div class="tx-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="tx-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success-green);">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>antro</h4>
+                            <p>botella</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--text-light); font-weight: 600;">-$450.00</span>
+                        <p style="font-size: 0.75rem; color: var(--text-dim);">Hace 2 días</p>
+                    </div>
+                </div>
+
+                 <div class="tx-item">
+                    <div style="display: flex; align-items: center;">
+                        <div class="tx-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--accent-blue);">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <div class="tx-info">
+                            <h4>Depósito de Mamá</h4>
+                            <p>Concepto: "Ya come bien mijo"</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--success-green); font-weight: 600;">+$100.00</span>
+                        <p style="font-size: 0.75rem; color: var(--text-dim);">Milagro</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>
